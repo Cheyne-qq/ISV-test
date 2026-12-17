@@ -91,26 +91,26 @@
           <button onclick="switchView('overview')" id="nav-overview"
             class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm bg-white text-[#3E3A35] border border-[#D4C8B4] shadow-sm">
             <span>📊</span>
-            <span class="sidebar-label truncate">進度總覽與輪值</span>
+            <span class="sidebar-label truncate">進度總覽</span>
           </button>
           <button onclick="switchView('list')" id="nav-list"
             class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#5C5346] hover:bg-[#EAE2D3] transition">
             <span>📋</span>
-            <span class="sidebar-label truncate">任務列表視圖</span>
+            <span class="sidebar-label truncate">委託列表</span>
           </button>
           <button onclick="switchView('board')" id="nav-board"
             class="nav-item w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm text-[#5C5346] hover:bg-[#EAE2D3] transition">
             <span>🗂️</span>
-            <span class="sidebar-label truncate">狀態看板視圖</span>
+            <span class="sidebar-label truncate">委託狀態</span>
           </button>
         </nav>
 
         <!-- 快速篩選 -->
         <div class="pt-2 border-t border-[#DFD4C1] space-y-1">
-          <div class="px-2 text-[11px] text-[#8C7F6A] sidebar-label">任務篩選</div>
+          <div class="px-2 text-[11px] text-[#8C7F6A] sidebar-label">項目篩選</div>
           <button onclick="setTaskFilter('all')" id="filter-all"
             class="filter-item w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs bg-[#E6DEC8] text-[#3E3A35]">
-            <span class="sidebar-label truncate">全部任務</span>
+            <span class="sidebar-label truncate">全部項目</span>
             <span id="count-all" class="px-1.5 py-0.5 rounded-full bg-white text-[11px]">0</span>
           </button>
           <button onclick="setTaskFilter('in_progress')" id="filter-in_progress"
@@ -170,7 +170,7 @@
       <!-- 頂部工具列 -->
       <div class="h-14 bg-white border-b border-[#E5DEC9] px-5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <h1 id="main-view-title" class="text-lg text-[#3E3A35] truncate">進度總覽與文宣部輪值</h1>
+          <h1 id="main-view-title" class="text-lg text-[#3E3A35] truncate">進度總覽</h1>
           <span id="active-member-filter-tag" class="hidden items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-[#F4EFE6] border border-[#D4C8B4] text-[#5C5346]">
             <span id="active-member-filter-text">篩選：全部</span>
             <button onclick="clearMemberFilter()" class="text-[#8C7F6A] hover:text-[#3E3A35]">✕</button>
@@ -210,7 +210,7 @@
   </div>
 
   <!-- 1. 兩階段中文驗證碼身分認領大廳 -->
-  <div id="identity-gate-modal" class="hidden fixed inset-0 top-10 bg-[#3E3A35]/45 z-40 flex items-center justify-center p-4">
+  <div id="identity-gate-modal" class="fixed inset-0 top-10 bg-[#3E3A35]/45 backdrop-blur-xs z-40 flex items-center justify-center p-4">
     <div class="bg-[#FAF8F4] border border-[#D4C8B4] rounded-2xl shadow-2xl w-full max-w-xl p-6 space-y-5">
       <div class="text-center space-y-1">
         <h2 class="text-xl text-[#3E3A35]">DevC 文宣部專案工作區 · 身分認領</h2>
@@ -309,9 +309,9 @@
     </div>
   </div>
 
-  <!-- 2. 新增 / 編輯任務抽屜（支援放大全螢幕） -->
+  <!-- 2. 新增 / 編輯任務抽屜 -->
   <div id="task-drawer-backdrop" class="hidden fixed inset-0 top-10 bg-[#3E3A35]/40 z-40 flex justify-end">
-    <div id="task-drawer-panel" class="w-full max-w-xl bg-[#FAF8F4] h-full border-l border-[#D4C8B4] shadow-2xl flex flex-col transition-all duration-200">
+    <div id="task-drawer-panel" class="w-full max-w-xl bg-[#FAF8F4] h-full border-l border-[#D4C8B4] shadow-2xl flex flex-col overflow-hidden transition-all duration-200">
       <div class="px-5 py-3.5 bg-white border-b border-[#E5DEC9] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <h3 id="drawer-title" class="text-base text-[#3E3A35]">新增任務項目</h3>
@@ -323,7 +323,7 @@
         <button onclick="closeTaskDrawer()" class="p-1.5 rounded-lg text-[#7A6F5D] hover:bg-[#F4EFE6]">✕</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
         <input type="hidden" id="task-id" />
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -368,21 +368,26 @@
           </div>
         </div>
 
-        <div id="drawer-ig-section" class="p-3.5 rounded-xl bg-white border border-[#DFD4C1] grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-[#8A4F63] mb-1">IG 是否需要發文（管理權限）</label>
-            <select id="task-ig-needed" onchange="toggleIgDateInput()" class="w-full px-3 py-2 rounded-xl border border-[#D4C8B4] bg-[#FAF8F4] text-sm">
-              <option value="no">否</option>
-              <option value="yes">是</option>
-            </select>
+        <!-- 所有人皆可填寫 IG 是否需要發文，勾選「是」時提醒子涵 -->
+        <div id="drawer-ig-section" class="p-3.5 rounded-xl bg-white border border-[#DFD4C1] space-y-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-[#8A4F63] mb-1">IG 是否需要發文</label>
+              <select id="task-ig-needed" onchange="toggleIgDateInput()" class="w-full px-3 py-2 rounded-xl border border-[#D4C8B4] bg-[#FAF8F4] text-sm">
+                <option value="no">否</option>
+                <option value="yes">是</option>
+              </select>
+            </div>
+            <div id="task-ig-time-wrap" class="hidden">
+              <label class="block text-xs text-[#8A4F63] mb-1">預計 IG 發文時間</label>
+              <input type="datetime-local" id="task-ig-time"
+                class="w-full px-3 py-2 rounded-xl border border-[#D4C8B4] bg-[#FAF8F4] text-sm" />
+            </div>
           </div>
-          <div id="task-ig-time-wrap" class="hidden">
-            <label class="block text-xs text-[#8A4F63] mb-1">預計 IG 發文時間</label>
-            <input type="datetime-local" id="task-ig-time"
-              class="w-full px-3 py-2 rounded-xl border border-[#D4C8B4] bg-[#FAF8F4] text-sm" />
-          </div>
+          <div class="text-[11px] text-[#8A4F63]">選擇「是」並儲存後，系統將自動發送提醒給子涵。</div>
         </div>
 
+        <!-- 說明檔案（Word 或網址） -->
         <div class="p-3.5 rounded-xl bg-white border border-[#DFD4C1] space-y-2.5">
           <label class="block text-xs text-[#5C5346]">說明檔案（可附上 Word 檔或雲端網址）</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -394,6 +399,7 @@
           <div id="current-brief-display" class="text-xs text-[#7A6F5D]"></div>
         </div>
 
+        <!-- 完成檔案（PDF 或網址） -->
         <div class="p-3.5 rounded-xl bg-white border border-[#DFD4C1] space-y-2.5">
           <label class="block text-xs text-[#5C5346]">完成檔案（可附上 PDF 檔或作品網址）</label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -437,7 +443,7 @@
     </div>
   </div>
 
-  <!-- 4. 部長專屬：身分審核與全體成員設定總覽視窗 -->
+  <!-- 4. 管理權限中心：身分審核與全體成員設定總覽 -->
   <div id="manager-center-modal" class="hidden fixed inset-0 top-10 bg-[#3E3A35]/40 z-40 flex items-center justify-center p-4">
     <div class="bg-[#FAF8F4] border border-[#D4C8B4] rounded-2xl shadow-2xl w-full max-w-3xl max-h-[85vh] flex flex-col overflow-hidden">
       <div class="px-6 py-4 bg-white border-b border-[#DFD4C1] flex items-center justify-between shrink-0">
@@ -886,9 +892,9 @@
     function switchView(view) {
       currentView = view;
       const titles = {
-        overview: '進度總覽與文宣部輪值',
-        list: '任務列表視圖',
-        board: '狀態看板視圖',
+        overview: '進度總覽',
+        list: '委託列表',
+        board: '委託狀態',
         chat: '閒聊區',
         forum: '討論區'
       };
@@ -1043,7 +1049,7 @@
     function renderTaskCardsGrid() {
       const list = getFilteredTasks();
       if (list.length === 0) {
-        return `<div class="bg-white rounded-2xl border border-[#DFD4C1] p-10 text-center text-sm text-[#7A6F5D]">目前沒有符合條件的任務項目</div>`;
+        return `<div class="bg-white rounded-2xl border border-[#DFD4C1] p-10 text-center text-sm text-[#7A6F5D]">目前沒有符合條件的委託項目</div>`;
       }
 
       const cards = list.map(t => {
@@ -1079,7 +1085,7 @@
 
             ${currentUser.isManager && t.igNeeded === 'yes' ? `
               <div class="px-3 py-1.5 rounded-xl bg-white/80 border border-[#DFC2CC] text-xs text-[#8A4F63] inline-flex items-center gap-2 whitespace-nowrap">
-                <span>📸 需 IG 發文</span>
+                <span>📸 需 IG 發文（通知子涵）</span>
                 <span>· 預計發文時間：${formatDateTimeSingleLine(t.igTime)}</span>
               </div>
             ` : ''}
@@ -1185,7 +1191,7 @@
                 <th class="py-3 px-4 text-right">操作</th>
               </tr>
             </thead>
-            <tbody>${rows || `<tr><td colspan="6" class="py-8 text-center text-xs text-[#7A6F5D]">尚無任務資料</td></tr>`}</tbody>
+            <tbody>${rows || `<tr><td colspan="6" class="py-8 text-center text-xs text-[#7A6F5D]">尚無委託資料</td></tr>`}</tbody>
           </table>
         </div>
       `;
@@ -1224,7 +1230,7 @@
                       </div>
                     </div>
                   `;
-                }).join('') || `<div class="text-xs text-center py-6 text-[#7A6F5D]">此狀態尚無任務</div>`}
+                }).join('') || `<div class="text-xs text-center py-6 text-[#7A6F5D]">此狀態尚無項目</div>`}
               </div>
             </div>
           `).join('')}
@@ -1456,12 +1462,11 @@
       applyDrawerSize();
 
       document.getElementById('task-drawer-backdrop').classList.remove('hidden');
-      document.getElementById('drawer-ig-section').classList.toggle('hidden', !currentUser.isManager);
 
       if (taskId) {
         const t = tasks.find(item => item.id === taskId);
         if (!t) return;
-        document.getElementById('drawer-title').textContent = `編輯任務 · ${t.id}`;
+        document.getElementById('drawer-title').textContent = `編輯項目 · ${t.id}`;
         document.getElementById('task-id').value = t.id;
         document.getElementById('task-title').value = t.title;
         document.getElementById('task-status').value = t.status;
@@ -1476,7 +1481,7 @@
         document.getElementById('current-final-display').textContent = t.finalName ? `已附檔：${t.finalName}` : '';
         document.getElementById('btn-delete-task').classList.remove('hidden');
       } else {
-        document.getElementById('drawer-title').textContent = '新增任務項目';
+        document.getElementById('drawer-title').textContent = '新增項目';
         document.getElementById('task-id').value = '';
         document.getElementById('task-title').value = '';
         document.getElementById('task-status').value = 'in_progress';
@@ -1547,21 +1552,36 @@
         requester: document.getElementById('task-requester').value.trim() || currentUser.name,
         createdAt: existing ? existing.createdAt : getRelativeDateTime(0, new Date().getHours()),
         deadline,
-        igNeeded: currentUser.isManager ? document.getElementById('task-ig-needed').value : (existing ? existing.igNeeded : 'no'),
-        igTime: currentUser.isManager ? document.getElementById('task-ig-time').value : (existing ? existing.igTime : ''),
+        igNeeded: document.getElementById('task-ig-needed').value,
+        igTime: document.getElementById('task-ig-time').value,
         briefName: briefFile ? briefFile.name : (existing ? existing.briefName : ''),
         briefUrl: document.getElementById('task-brief-url').value.trim(),
         finalName: finalFile ? finalFile.name : (existing ? existing.finalName : ''),
         finalUrl: document.getElementById('task-final-url').value.trim()
       };
 
+      if (payload.igNeeded === 'yes') {
+        const zihanEmail = (memberProfiles['子涵'] || {}).email || 'zihan.pr@devc.org';
+        notifications.unshift({
+          id: 'N-' + Date.now(),
+          title: 'IG 發文提醒（對象：子涵）',
+          desc: `項目「${payload.title}」需 IG 發文${payload.igTime ? `（預計 ${formatDateTimeSingleLine(payload.igTime)}）` : ''}，已提醒子涵。`,
+          unread: true,
+          targetView: 'overview'
+        });
+        renderNotifications();
+        showToast('已提醒子涵 IG 發文', `已於系統內與 Email（${zihanEmail}）通知子涵。`);
+      }
+
       if (existing) {
         Object.assign(existing, payload);
-        showToast('任務已更新', `已儲存「${payload.title}」的變更。`);
+        if (payload.igNeeded !== 'yes') showToast('項目已更新', `已儲存「${payload.title}」的變更。`);
       } else {
         tasks.unshift(payload);
         const assigneeProf = memberProfiles[payload.assignee];
-        showToast('已建立新任務並啟動提醒', `已通知負責人「${payload.assignee}」（${assigneeProf ? assigneeProf.email : ''}）。`);
+        if (payload.igNeeded !== 'yes') {
+          showToast('已建立新項目並啟動提醒', `已通知負責人「${payload.assignee}」（${assigneeProf ? assigneeProf.email : ''}）。`);
+        }
       }
 
       closeTaskDrawer();
@@ -1807,12 +1827,12 @@
       const t = tasks.find(item => item.id === activeEmailTaskId);
       if (!t) return;
       const stageMap = {
-        created: '【設置當天通知】新任務已派發',
-        before3: '【到期日前三天提醒】任務即將到期',
-        due:     '【到期日當天提醒】任務今日截止'
+        created: '【設置當天通知】新項目已派發',
+        before3: '【到期日前三天提醒】項目即將到期',
+        due:     '【到期日當天提醒】項目今日截止'
       };
       const subject = `${stageMap[stage]}：${t.title}`;
-      const body = `嗨 ${t.assignee}：\n\n提醒你負責的專案「${t.title}」（委託人：${t.requester}）截止時間為 ${formatDateTimeSingleLine(t.deadline)}。\n請留意製作進度並於完成後上傳檔案，謝謝！`;
+      const body = `嗨 ${t.assignee}：\n\n提醒你負責的委託「${t.title}」（委託人：${t.requester}）截止時間為 ${formatDateTimeSingleLine(t.deadline)}。\n請留意製作進度並於完成後上傳檔案，謝謝！`;
 
       document.getElementById('email-subject').value = subject;
       document.getElementById('email-body').value = body;
